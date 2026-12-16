@@ -71,10 +71,10 @@ export function AuthForm({ signup, onSwitch, onShop }) {
         <Password fresh={signup} />
       </Form>}
       <p className="switch-auth">{signup ? 'Already have an account?' : 'New to Khana Ka Thela?'} <button className="text" onClick={() => onSwitch(signup ? 'login' : 'signup')}>{signup ? 'Log in' : 'Create account'}</button></p>
-      {config.demo && !signup && (
-        <div className="demo"><p>Just testing? These sample accounts never exist on your live site.</p>
-          <button className="btn plain" onClick={() => go('/login', config.demo.customer).catch(e => say(e.message))}>Sample customer</button>
-          <button className="btn plain" onClick={() => go('/login', config.demo.owner).catch(e => say(e.message))}>Sample owner</button></div>
+      {config.demo && (
+        <div className="demo"><p>This is a demo, and others may see what you enter. Please don't use real names, phone numbers or addresses.</p>
+          {!signup && <><button className="btn plain" onClick={() => go('/login', config.demo.customer).catch(e => say(e.message))}>Sample customer</button>
+          <button className="btn plain" onClick={() => go('/login', config.demo.owner).catch(e => say(e.message))}>Sample owner</button></>}</div>
       )}
     </div>
   )

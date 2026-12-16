@@ -1,0 +1,19 @@
+# A free public demo: sample thelas, demo logins, pretend payments. Not for real orders; see README.md.
+services:
+  - type: web
+    name: khana-ka-thela
+    runtime: node
+    plan: free
+    region: singapore
+    branch: food-app
+    buildCommand: npm ci --include=dev && NODE_ENV=production npm run build
+    startCommand: npm start
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_VERSION
+        value: 24.24.0
+      # Anything but "production" turns the samples on.
+      - key: NODE_ENV
+        value: demo
+      - key: TRUST_PROXY
+        value: 1

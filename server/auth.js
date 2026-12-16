@@ -19,7 +19,7 @@ export function startSession(db, res, userId) {
   const token = randomBytes(32).toString('hex')
   db.run('DELETE FROM sessions WHERE expires_at < ?', Date.now())
   db.run('INSERT INTO sessions VALUES (?, ?, ?)', sha(token), userId, Date.now() + DAYS30)
-  res.cookie('kkt', token, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: DAYS30, path: '/' })
+  res.cookie('kkt', token, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production' || res.req.secure, maxAge: DAYS30, path: '/' })
 }
 const readCookie = (req) => /(?:^|;\s*)kkt=([a-f0-9]{64})/.exec(req.headers.cookie ?? '')?.[1]
 export function sessionUser(db, req) {

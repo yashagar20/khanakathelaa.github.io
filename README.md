@@ -12,7 +12,11 @@ Needs Node 22.13 or newer.
 
 In development the app fills itself with sample thelas, reviews, half a year of past orders for the owner charts, and two logins, shown as buttons on the login page. Delete the `data` folder to start again.
 
-## Put it online
+## Free demo on Render
+
+`render.yaml` sets up a public demo with sample thelas, demo logins and a pretend payment window. In Render choose New > Blueprint and pick this repository and the `food-app` branch. The free plan has no disk, so everything goes back to the samples whenever it restarts, and it sleeps when nobody visits. Do not take real orders on it.
+
+## Put it online for real
 
     npm run build
     NODE_ENV=production PORT=4000 npm start
